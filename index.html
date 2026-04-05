@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAMER | Official</title>
+    <style>
+        :root {
+            --dark-bg: #030602;
+            --bamboo-green: #4e9b25;
+            --bamboo-light: #a8e063;
+            --glass: rgba(0, 0, 0, 0.85);
+            --donate-orange: #ff8c00;
+            --rules-red: #cc0000;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--dark-bg);
+            color: white;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; overflow: hidden;
+            perspective: 1500px;
+        }
+
+        .bamboo {
+            position: absolute; bottom: -50px; width: 25px; height: 120vh;
+            background: linear-gradient(to right, #2e6015, var(--bamboo-green), #2e6015);
+            border-radius: 15px; opacity: 0.3; z-index: 1;
+        }
+        .b1 { left: 10%; transform: rotate(-2deg); }
+        .b2 { right: 10%; transform: rotate(2deg); }
+
+        .main-card {
+            position: relative; z-index: 10;
+            background: var(--glass); backdrop-filter: blur(20px);
+            padding: 50px; border-radius: 40px;
+            border: 2px solid var(--bamboo-green); text-align: center;
+            box-shadow: 0 0 80px rgba(78, 155, 37, 0.3);
+            width: 450px; transform-style: preserve-3d;
+            transition: transform 0.2s ease-out;
+        }
+
+        h1 {
+            font-size: 4.5rem; margin: 0 0 40px 0;
+            background: linear-gradient(to bottom, #fff, var(--bamboo-light));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            text-transform: uppercase; letter-spacing: 12px;
+            filter: drop-shadow(0 0 15px var(--bamboo-green));
+            transform: translateZ(60px);
+        }
+
+        .ip-section {
+            background: rgba(255,255,255,0.03); padding: 20px;
+            border-radius: 20px; border: 1px solid var(--bamboo-green);
+            margin-bottom: 25px; cursor: pointer; transition: 0.3s;
+            transform: translateZ(40px);
+        }
+
+        .btn {
+            display: flex; align-items: center; justify-content: center;
+            height: 60px; margin-bottom: 15px; border-radius: 15px;
+            text-decoration: none; color: white; font-weight: bold;
+            font-size: 1.1rem; transition: 0.3s; border: none;
+            cursor: pointer; width: 100%; transform: translateZ(30px);
+        }
+        .btn:hover { transform: translateZ(50px) translateY(-3px); filter: brightness(1.2); }
+        .btn-info { background: var(--bamboo-green); }
+        .btn-rules { background: var(--rules-red); color: white; }
+        .btn-tg { background: #229ED9; }
+        .btn-ds { background: #5865F2; }
+        .btn-donate { background: var(--donate-orange); }
+
+        #info-modal, #donate-modal, #rules-modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 100;
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(10px);
+        }
+        .modal-content {
+            background: #111; padding: 40px; border-radius: 30px;
+            border: 2px solid var(--bamboo-light); text-align: center;
+            max-width: 500px; max-height: 80vh; overflow-y: auto;
+            box-shadow: 0 0 50px var(--bamboo-green);
+        }
+        .version-tag { color: var(--bamboo-light); font-size: 1.5rem; font-weight: bold; margin: 15px 0; display: block; }
+        .warning { color: #ff5555; font-size: 0.95rem; background: rgba(255,0,0,0.1); padding: 12px; border-radius: 10px; }
+        .close-modal { margin-top: 25px; background: #333; color: white; padding: 10px 25px; border: none; border-radius: 10px; cursor: pointer; }
+        
+        .sponsor-text, .rules-text { font-size: 1.1rem; line-height: 1.5; margin: 20px 0; text-align: left; }
+        .rules-text b { color: var(--bamboo-light); display: block; margin-top: 15px; font-size: 1.2rem; }
+        .btn-link { 
+            display: inline-block; background: var(--donate-orange); color: white; 
+            text-decoration: none; padding: 15px 30px; border-radius: 10px; 
+            font-weight: bold; margin-top: 15px; 
+        }
+
+        /* Кастомный скроллбар для правил */
+        .modal-content::-webkit-scrollbar { width: 8px; }
+        .modal-content::-webkit-scrollbar-track { background: #111; }
+        .modal-content::-webkit-scrollbar-thumb { background: var(--bamboo-green); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="bamboo b1" id="bg1"></div>
+    <div class="bamboo b2" id="bg2"></div>
+
+    <div class="main-card" id="card">
+        <h1>TEAMER</h1>
+        <div class="ip-section" onclick="copyIP()">
+            <div style="font-size: 0.7rem; color: #888; margin-bottom: 5px;">SERVER IP (КЛИК)</div>
+            <div id="ip" style="font-family: monospace; font-size: 1.5rem; font-weight: bold;">ambercraft.gomc.fun</div>
+        </div>
+        <button class="btn btn-rules" onclick="toggleRules()">ПРАВИЛА</button>
+        <button class="btn btn-info" onclick="toggleInfo()">ИНФОРМАЦИЯ</button>
+        <button class="btn btn-donate" onclick="toggleDonate()">ПОДДЕРЖАТЬ НАС</button>
+        <a href="https://t.me/+x5VipLq8l4AwODUy" class="btn btn-tg" target="_blank">TELEGRAM</a>
+        <a href="https://dsc.gg/teamer" class="btn btn-ds" target="_blank">DISCORD</a>
+    </div>
+
+    <div id="info-modal">
+        <div class="modal-content">
+            <h2 style="margin:0">ИНФОРМАЦИЯ</h2>
+            <p>Версия сервера:</p>
+            <span class="version-tag">1.21.4 - 1.21.6</span>
+            <p class="warning">⚠️ Внимание: на версии 1.21.6 возможны баги!</p>
+            <button class="close-modal" onclick="toggleInfo()">ЗАКРЫТЬ</button>
+        </div>
+    </div>
+
+    <div id="donate-modal">
+        <div class="modal-content">
+            <h2 style="margin:0; color: var(--donate-orange);">ПОДДЕРЖКА</h2>
+            <p class="sponsor-text">Если хотите, то можете нас поддержать на DonationAlerts. Мы за то, что вы нас поддержите, выдадим вам <b>Спонсора</b> на нашем проекте!</p>
+            <a href="https://www.donationalerts.com/r/ky_12_12" class="btn-link" target="_blank">ПЕРЕЙТИ НА САЙТ</a>
+            <br>
+            <button class="close-modal" onclick="toggleDonate()">ЗАКРЫТЬ</button>
+        </div>
+    </div>
+
+    <div id="rules-modal">
+        <div class="modal-content">
+            <h2 style="margin:0; color: var(--rules-red);">Правила проекта Teamer</h2>
+            <div class="rules-text">
+                <b>1 Запреты</b>
+                Запрещены ЛЮБЫЕ чит клиенты crystal optimizer (не считая оптимайзер от marlow), чит моды и текстур паки (например x-ray)
+
+                <b>2 Общение</b>
+                Запрещено спамить или флудить в чате майнкрафта и дискорда в дискорде материться можно только в отдельном чате, на сервере в майне нету запрета на маты запрещены 18+ сообщения запрещена реклама других проектов или чит-клиентов
+
+                <b>3 Проверки на читы</b>
+                Если вы выходите с сервера во время проверки на читы или пытаетесь потянуть проверку то вы получите наказание за уклон от проверки (бан)
+
+                <b>4 Правила для Администрации сервера</b>
+                Администратору категорически запрещено наказывать игрока, основываясь на личных обидах, конфликтах в чате и т. д. Любой бан должен быть обоснован только нарушением правил сервера. Если администратор решит забанить снять роль или лишить возможность другого администратора использовать админские команды, он должен перед этим согласоваться с остальными администраторами, в случае если администратор сделает это без согласия остальных его обязаны отправить в бан на день на сервере и мут на 3 часа в дс. Запрещено использовать режим полета (Fly), невидимость (Vanish) или творческий режим (Creative) для участия в PvP, слежки за игроками в личных целях или помощи своим друзьям в рейдах. Администрация не может сливать корды чужих баз или построек
+
+                <b>5 Пвп и Гриферство</b>
+                Разрешены
+
+                <b>6 Дюпы</b>
+                Запрещены любые дюпы (например дюп ниток или ковров)
+
+                <b>7 Моды</b>
+                Использование оптимизирующих (например Sodium) или вспомогательных модов к использованию разрешены оптимизирующие и вспомогогательные моды и ресурспаки (например: LowFire, ArmorHUD)
+
+                <b>8 Автоматизация</b>
+                Запрещено использование сторонних программ для автоматизации действий (авто-кликеры, скрипты на удары или строительство)
+            </div>
+            <button class="close-modal" onclick="toggleRules()">ЗАКРЫТЬ</button>
+        </div>
+    </div>
+
+    <script>
+        const card = document.getElementById('card');
+        document.addEventListener('mousemove', (e) => {
+            let x = (window.innerWidth / 2 - e.pageX) / 60;
+            let y = (window.innerHeight / 2 - e.pageY) / 60;
+            card.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+        });
+
+        function copyIP() {
+            navigator.clipboard.writeText("ambercraft.gomc.fun");
+            alert('IP скопирован!');
+        }
+        function toggleInfo() {
+            const m = document.getElementById('info-modal');
+            m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+        }
+        function toggleDonate() {
+            const m = document.getElementById('donate-modal');
+            m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+        }
+        function toggleRules() {
+            const m = document.getElementById('rules-modal');
+            m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+        }
+    </script>
+</body>
+</html>
